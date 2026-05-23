@@ -1,0 +1,573 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="en" class="scroll-smooth">\
+<head>\
+  <meta charset="UTF-8" />\
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>\
+  <title>Legacy Group | Building Generations of Trust</title>\
+\
+  <!-- Fonts -->\
+  <link rel="preconnect" href="https://fonts.googleapis.com">\
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">\
+\
+  <!-- Tailwind CDN -->\
+  <script src="https://cdn.tailwindcss.com"></script>\
+\
+  <style>\
+    :root\{\
+      --navy:#081120;\
+      --gold:#c7a76a;\
+      --charcoal:#111827;\
+      --light:#f8fafc;\
+    \}\
+\
+    *\{\
+      margin:0;\
+      padding:0;\
+      box-sizing:border-box;\
+    \}\
+\
+    body\{\
+      font-family:'Inter',sans-serif;\
+      background:#050b16;\
+      color:white;\
+      overflow-x:hidden;\
+    \}\
+\
+    h1,h2,h3,h4\{\
+      font-family:'Playfair Display',serif;\
+    \}\
+\
+    .glass\{\
+      background:rgba(255,255,255,0.08);\
+      backdrop-filter:blur(12px);\
+      border:1px solid rgba(255,255,255,0.12);\
+    \}\
+\
+    .gold-text\{\
+      color:var(--gold);\
+    \}\
+\
+    .hero-overlay\{\
+      background:\
+      linear-gradient(to right, rgba(2,6,23,0.85), rgba(2,6,23,0.55)),\
+      url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1974&auto=format&fit=crop') center/cover;\
+    \}\
+\
+    .timeline-line\{\
+      position:absolute;\
+      left:50%;\
+      top:0;\
+      width:2px;\
+      height:100%;\
+      background:rgba(255,255,255,0.2);\
+      transform:translateX(-50%);\
+    \}\
+\
+    .venture-card:hover\{\
+      transform:translateY(-10px);\
+    \}\
+\
+    .fade-up\{\
+      opacity:0;\
+      transform:translateY(40px);\
+      transition:all .8s ease;\
+    \}\
+\
+    .fade-up.active\{\
+      opacity:1;\
+      transform:translateY(0);\
+    \}\
+\
+    .dark-mode\{\
+      background:#f8fafc;\
+      color:#0f172a;\
+    \}\
+\
+    .dark-mode .glass\{\
+      background:rgba(255,255,255,0.7);\
+      color:#111827;\
+    \}\
+\
+    .dark-mode section\{\
+      background:#f8fafc !important;\
+      color:#111827;\
+    \}\
+\
+    .dark-mode nav\{\
+      background:rgba(255,255,255,0.75);\
+    \}\
+\
+    .dark-mode footer\{\
+      background:#e2e8f0;\
+      color:#111827;\
+    \}\
+\
+    .dark-mode .hero-overlay\{\
+      background:\
+      linear-gradient(to right, rgba(255,255,255,0.85), rgba(255,255,255,0.65)),\
+      url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1974&auto=format&fit=crop') center/cover;\
+    \}\
+\
+    .masonry\{\
+      column-count:3;\
+      column-gap:16px;\
+    \}\
+\
+    .masonry img\{\
+      margin-bottom:16px;\
+      border-radius:18px;\
+      width:100%;\
+      break-inside:avoid;\
+    \}\
+\
+    @media(max-width:768px)\{\
+      .masonry\{\
+        column-count:1;\
+      \}\
+    \}\
+\
+    .loader\{\
+      position:fixed;\
+      inset:0;\
+      background:#020617;\
+      z-index:9999;\
+      display:flex;\
+      justify-content:center;\
+      align-items:center;\
+      transition:all 0.8s ease;\
+    \}\
+\
+    .loader.hidden\{\
+      opacity:0;\
+      visibility:hidden;\
+    \}\
+\
+    .loader-circle\{\
+      width:80px;\
+      height:80px;\
+      border:4px solid rgba(255,255,255,0.1);\
+      border-top:4px solid var(--gold);\
+      border-radius:50%;\
+      animation:spin 1s linear infinite;\
+    \}\
+\
+    @keyframes spin\{\
+      100%\{\
+        transform:rotate(360deg);\
+      \}\
+    \}\
+  </style>\
+</head>\
+\
+<body>\
+\
+  <!-- LOADER -->\
+  <div class="loader" id="loader">\
+    <div class="loader-circle"></div>\
+  </div>\
+\
+  <!-- NAVBAR -->\
+  <nav class="fixed top-0 left-0 w-full z-50 glass px-6 lg:px-14 py-5 flex items-center justify-between">\
+    <div class="text-2xl font-semibold tracking-wide">\
+      LEGACY<span class="gold-text">GROUP</span>\
+    </div>\
+\
+    <div class="hidden md:flex gap-8 text-sm uppercase tracking-widest">\
+      <a href="#home" class="hover:text-yellow-400 transition">Home</a>\
+      <a href="#about" class="hover:text-yellow-400 transition">About</a>\
+      <a href="#ventures" class="hover:text-yellow-400 transition">Ventures</a>\
+      <a href="#leadership" class="hover:text-yellow-400 transition">Leadership</a>\
+      <a href="#gallery" class="hover:text-yellow-400 transition">Gallery</a>\
+      <a href="#contact" class="hover:text-yellow-400 transition">Contact</a>\
+    </div>\
+\
+    <button id="themeToggle"\
+      class="border border-yellow-700 px-4 py-2 rounded-full text-sm hover:bg-yellow-700 transition">\
+      Toggle Mode\
+    </button>\
+  </nav>\
+\
+  <!-- HERO -->\
+  <section id="home"\
+    class="hero-overlay min-h-screen flex items-center px-8 lg:px-20">\
+\
+    <div class="max-w-3xl fade-up">\
+      <p class="uppercase tracking-[6px] text-yellow-300 mb-6">\
+        Strong Roots \'95 Global Vision\
+      </p>\
+\
+      <h1 class="text-5xl md:text-7xl leading-tight font-bold mb-8">\
+        Building Generations of Trust & Excellence\
+      </h1>\
+\
+      <p class="text-lg text-gray-300 leading-relaxed mb-10">\
+        For over five decades, our family has built businesses grounded in\
+        integrity, innovation, and long-term vision \'97 creating value across\
+        industries and generations.\
+      </p>\
+\
+      <div class="flex flex-wrap gap-5">\
+        <button\
+          class="bg-yellow-700 hover:bg-yellow-600 px-8 py-4 rounded-full transition shadow-2xl">\
+          Our Story\
+        </button>\
+\
+        <button\
+          class="glass px-8 py-4 rounded-full hover:scale-105 transition">\
+          Explore Ventures\
+        </button>\
+      </div>\
+    </div>\
+  </section>\
+\
+  <!-- STATS -->\
+  <section class="bg-slate-950 py-24 px-8 lg:px-20">\
+    <div class="grid md:grid-cols-4 gap-8 text-center">\
+\
+      <div class="glass rounded-3xl p-10 fade-up">\
+        <h2 class="text-5xl font-bold gold-text mb-3">50+</h2>\
+        <p class="uppercase tracking-widest text-sm">Years in Business</p>\
+      </div>\
+\
+      <div class="glass rounded-3xl p-10 fade-up">\
+        <h2 class="text-5xl font-bold gold-text mb-3">18</h2>\
+        <p class="uppercase tracking-widest text-sm">Countries Served</p>\
+      </div>\
+\
+      <div class="glass rounded-3xl p-10 fade-up">\
+        <h2 class="text-5xl font-bold gold-text mb-3">120K+</h2>\
+        <p class="uppercase tracking-widest text-sm">Clients Worldwide</p>\
+      </div>\
+\
+      <div class="glass rounded-3xl p-10 fade-up">\
+        <h2 class="text-5xl font-bold gold-text mb-3">3</h2>\
+        <p class="uppercase tracking-widest text-sm">Family Generations</p>\
+      </div>\
+\
+    </div>\
+  </section>\
+\
+  <!-- ABOUT -->\
+  <section id="about" class="py-28 px-8 lg:px-20 bg-[#09111f]">\
+    <div class="max-w-7xl mx-auto">\
+\
+      <div class="text-center mb-20 fade-up">\
+        <p class="gold-text uppercase tracking-[5px] mb-4">About Us</p>\
+        <h2 class="text-5xl font-bold mb-6">\
+          A Legacy Built on Values\
+        </h2>\
+        <p class="max-w-3xl mx-auto text-gray-300 leading-loose">\
+          What started as a small family enterprise evolved into a diversified\
+          business group driven by resilience, ethics, and generational vision.\
+        </p>\
+      </div>\
+\
+      <!-- TIMELINE -->\
+      <div class="relative">\
+        <div class="timeline-line hidden md:block"></div>\
+\
+        <div class="space-y-20">\
+\
+          <div class="grid md:grid-cols-2 gap-10 items-center fade-up">\
+            <div class="glass p-8 rounded-3xl">\
+              <h3 class="text-3xl mb-4 gold-text">1972</h3>\
+              <p>\
+                Founded with a commitment to trust, quality, and family values.\
+              </p>\
+            </div>\
+            <img\
+              src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1974&auto=format&fit=crop"\
+              class="rounded-3xl shadow-2xl">\
+          </div>\
+\
+          <div class="grid md:grid-cols-2 gap-10 items-center fade-up">\
+            <img\
+              src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=2084&auto=format&fit=crop"\
+              class="rounded-3xl shadow-2xl">\
+\
+            <div class="glass p-8 rounded-3xl">\
+              <h3 class="text-3xl mb-4 gold-text">1998</h3>\
+              <p>\
+                Expanded globally and diversified into manufacturing, real\
+                estate, logistics, and investments.\
+              </p>\
+            </div>\
+          </div>\
+\
+        </div>\
+      </div>\
+\
+    </div>\
+  </section>\
+\
+  <!-- VENTURES -->\
+  <section id="ventures" class="py-28 px-8 lg:px-20 bg-slate-950">\
+    <div class="text-center mb-20 fade-up">\
+      <p class="gold-text uppercase tracking-[5px] mb-4">Our Ventures</p>\
+      <h2 class="text-5xl font-bold mb-6">\
+        Diverse Businesses. Unified Vision.\
+      </h2>\
+    </div>\
+\
+    <div class="grid md:grid-cols-3 gap-10">\
+\
+      <div\
+        class="venture-card glass rounded-3xl p-10 transition duration-500 fade-up">\
+        <div class="text-5xl mb-6">\uc0\u55356 \u57314 </div>\
+        <h3 class="text-3xl mb-4">Real Estate</h3>\
+        <p class="text-gray-300 mb-6">\
+          Premium commercial and residential developments across major cities.\
+        </p>\
+        <div class="text-yellow-300">\uc0\u8377 500Cr+ Portfolio</div>\
+      </div>\
+\
+      <div\
+        class="venture-card glass rounded-3xl p-10 transition duration-500 fade-up">\
+        <div class="text-5xl mb-6">\uc0\u55356 \u57325 </div>\
+        <h3 class="text-3xl mb-4">Manufacturing</h3>\
+        <p class="text-gray-300 mb-6">\
+          Industrial excellence powered by innovation and precision.\
+        </p>\
+        <div class="text-yellow-300">25+ Facilities</div>\
+      </div>\
+\
+      <div\
+        class="venture-card glass rounded-3xl p-10 transition duration-500 fade-up">\
+        <div class="text-5xl mb-6">\uc0\u55356 \u57101 </div>\
+        <h3 class="text-3xl mb-4">Global Trade</h3>\
+        <p class="text-gray-300 mb-6">\
+          International partnerships spanning Asia, Europe, and the Middle East.\
+        </p>\
+        <div class="text-yellow-300">18 Countries</div>\
+      </div>\
+\
+    </div>\
+  </section>\
+\
+  <!-- LEADERSHIP -->\
+  <section id="leadership" class="py-28 px-8 lg:px-20 bg-[#09111f]">\
+\
+    <div class="text-center mb-20 fade-up">\
+      <p class="gold-text uppercase tracking-[5px] mb-4">Leadership</p>\
+      <h2 class="text-5xl font-bold">\
+        Visionaries Behind the Legacy\
+      </h2>\
+    </div>\
+\
+    <div class="grid md:grid-cols-3 gap-10">\
+\
+      <div class="glass rounded-3xl overflow-hidden fade-up">\
+        <img\
+          src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop"\
+          class="h-96 w-full object-cover">\
+\
+        <div class="p-8">\
+          <h3 class="text-2xl mb-2">Rajiv Mehta</h3>\
+          <p class="gold-text mb-4">Chairman & Founder</p>\
+          <p class="text-gray-300">\
+            Built the company on trust, relationships, and long-term thinking.\
+          </p>\
+        </div>\
+      </div>\
+\
+      <div class="glass rounded-3xl overflow-hidden fade-up">\
+        <img\
+          src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1976&auto=format&fit=crop"\
+          class="h-96 w-full object-cover">\
+\
+        <div class="p-8">\
+          <h3 class="text-2xl mb-2">Anika Mehta</h3>\
+          <p class="gold-text mb-4">Group CEO</p>\
+          <p class="text-gray-300">\
+            Leading digital transformation and international expansion.\
+          </p>\
+        </div>\
+      </div>\
+\
+      <div class="glass rounded-3xl overflow-hidden fade-up">\
+        <img\
+          src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1974&auto=format&fit=crop"\
+          class="h-96 w-full object-cover">\
+\
+        <div class="p-8">\
+          <h3 class="text-2xl mb-2">Arjun Mehta</h3>\
+          <p class="gold-text mb-4">Managing Director</p>\
+          <p class="text-gray-300">\
+            Focused on operational excellence and future-ready growth.\
+          </p>\
+        </div>\
+      </div>\
+\
+    </div>\
+\
+  </section>\
+\
+  <!-- TESTIMONIALS -->\
+  <section class="py-28 px-8 lg:px-20 bg-slate-950">\
+\
+    <div class="max-w-4xl mx-auto text-center fade-up">\
+      <p class="gold-text uppercase tracking-[5px] mb-4">\
+        Testimonials\
+      </p>\
+\
+      <h2 class="text-5xl font-bold mb-14">\
+        Trusted Across Generations\
+      </h2>\
+\
+      <div class="glass rounded-3xl p-12">\
+        <p class="text-2xl leading-relaxed italic mb-8">\
+          \'93Their integrity, professionalism, and long-term mindset make them\
+          one of the most respected family enterprises we\'92ve worked with.\'94\
+        </p>\
+\
+        <div class="text-yellow-300 uppercase tracking-widest text-sm">\
+          International Business Partner\
+        </div>\
+      </div>\
+    </div>\
+\
+  </section>\
+\
+  <!-- GALLERY -->\
+  <section id="gallery" class="py-28 px-8 lg:px-20 bg-[#09111f]">\
+\
+    <div class="text-center mb-20 fade-up">\
+      <p class="gold-text uppercase tracking-[5px] mb-4">Gallery</p>\
+      <h2 class="text-5xl font-bold">\
+        Moments of Excellence\
+      </h2>\
+    </div>\
+\
+    <div class="masonry fade-up">\
+\
+      <img src="https://images.unsplash.com/photo-1497366412874-3415097a27e7?q=80&w=2069&auto=format&fit=crop">\
+      <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1974&auto=format&fit=crop">\
+      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=2084&auto=format&fit=crop">\
+      <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1974&auto=format&fit=crop">\
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070&auto=format&fit=crop">\
+      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=2070&auto=format&fit=crop">\
+\
+    </div>\
+\
+  </section>\
+\
+  <!-- CONTACT -->\
+  <section id="contact" class="py-28 px-8 lg:px-20 bg-slate-950">\
+\
+    <div class="grid lg:grid-cols-2 gap-20 items-start">\
+\
+      <div class="fade-up">\
+        <p class="gold-text uppercase tracking-[5px] mb-4">\
+          Contact\
+        </p>\
+\
+        <h2 class="text-5xl font-bold mb-8">\
+          Let\'92s Build the Future Together\
+        </h2>\
+\
+        <p class="text-gray-300 leading-loose mb-10">\
+          Connect with our team for partnerships, investments, and business\
+          inquiries.\
+        </p>\
+\
+        <div class="space-y-5">\
+          <div>\uc0\u55357 \u56525  Mumbai, India</div>\
+          <div>\uc0\u55357 \u56542  +91 98765 43210</div>\
+          <div>\uc0\u9993 \u65039  hello@legacygroup.com</div>\
+        </div>\
+      </div>\
+\
+      <form class="glass rounded-3xl p-10 space-y-6 fade-up">\
+\
+        <input type="text"\
+          placeholder="Full Name"\
+          class="w-full bg-transparent border border-gray-700 rounded-xl px-5 py-4 outline-none">\
+\
+        <input type="email"\
+          placeholder="Email Address"\
+          class="w-full bg-transparent border border-gray-700 rounded-xl px-5 py-4 outline-none">\
+\
+        <textarea rows="5"\
+          placeholder="Business Inquiry"\
+          class="w-full bg-transparent border border-gray-700 rounded-xl px-5 py-4 outline-none"></textarea>\
+\
+        <button\
+          class="bg-yellow-700 hover:bg-yellow-600 px-8 py-4 rounded-full transition w-full">\
+          Send Inquiry\
+        </button>\
+\
+      </form>\
+\
+    </div>\
+\
+  </section>\
+\
+  <!-- FOOTER -->\
+  <footer class="bg-black py-10 px-8 lg:px-20 border-t border-gray-800">\
+    <div class="flex flex-col md:flex-row justify-between items-center gap-6">\
+\
+      <div>\
+        \'a9 2026 LEGACYGROUP. All rights reserved.\
+      </div>\
+\
+      <div class="flex gap-6 text-sm uppercase tracking-widest">\
+        <a href="#">LinkedIn</a>\
+        <a href="#">Instagram</a>\
+        <a href="#">Facebook</a>\
+      </div>\
+\
+    </div>\
+  </footer>\
+\
+  <!-- JAVASCRIPT -->\
+  <script>\
+\
+    // LOADER\
+    window.addEventListener("load", () => \{\
+      document.getElementById("loader").classList.add("hidden");\
+    \});\
+\
+    // SCROLL ANIMATIONS\
+    const faders = document.querySelectorAll('.fade-up');\
+\
+    const appearOptions = \{\
+      threshold: 0.2\
+    \};\
+\
+    const appearOnScroll = new IntersectionObserver(function(\
+      entries,\
+      appearOnScroll\
+    ) \{\
+      entries.forEach(entry => \{\
+        if (!entry.isIntersecting) \{\
+          return;\
+        \} else \{\
+          entry.target.classList.add('active');\
+          appearOnScroll.unobserve(entry.target);\
+        \}\
+      \});\
+    \}, appearOptions);\
+\
+    faders.forEach(fader => \{\
+      appearOnScroll.observe(fader);\
+    \});\
+\
+    // DARK MODE TOGGLE\
+    const themeToggle = document.getElementById("themeToggle");\
+\
+    themeToggle.addEventListener("click", () => \{\
+      document.body.classList.toggle("dark-mode");\
+    \});\
+\
+  </script>\
+\
+</body>\
+</html>}
